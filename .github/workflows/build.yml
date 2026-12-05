@@ -16,11 +16,10 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Grant gradlew
-        run: chmod +x gradlew || true
+      - name: Accept Android SDK licenses & install SDK 34
+        run: |
+          yes | sdkmanager --licenses || true
+          sdkmanager "platforms;android-34" "build-tools;34.0.0"
 
       - name: Generate Gradle Wrapper
         run: gradle wrapper --gradle-version 8.7
