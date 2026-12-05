@@ -1,0 +1,2 @@
+-keep class com.vanta.aimsoft.** { *; }
+-keepclassmembers class * extends android.accessibilityservice.AccessibilityService { *; }
